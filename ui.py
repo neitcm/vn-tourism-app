@@ -77,36 +77,8 @@ CSS = f"""
 
 @import url('https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400..700&display=swap');
 
-@font-face {{
-    font-family: 'Be Vietnam Pro';
-    src: url('/app/static/fonts/BeVietnamPro-Regular.ttf') format('truetype');
-    font-weight: 400;
-    font-style: normal;
-}}
-
-@font-face {{
-    font-family: 'Be Vietnam Pro';
-    src: url('/app/static/fonts/BeVietnamPro-Medium.ttf') format('truetype');
-    font-weight: 500;
-    font-style: normal;
-}}
-
-@font-face {{
-    font-family: 'Be Vietnam Pro';
-    src: url('/app/static/fonts/BeVietnamPro-SemiBold.ttf') format('truetype');
-    font-weight: 600;
-    font-style: normal;
-}}
-
-@font-face {{
-    font-family: 'Be Vietnam Pro';
-    src: url('/app/static/fonts/BeVietnamPro-Bold.ttf') format('truetype');
-    font-weight: 700;
-    font-style: normal;
-}}
-
 html, body, [class*="css"], .stApp {{
-    font-family: 'Be Vietnam Pro', sans-serif;
+    font-family: 'Google Sans Flex', sans-serif;
     font-size: 17px;
 }}
 
@@ -117,7 +89,7 @@ h1, h2, h3, h4, h5, h6,
 .stMarkdown h2,
 .stMarkdown h3,
 [data-testid="stHeading"] {{
-    font-family: 'Google Sans Flex', 'Be Vietnam Pro', sans-serif !important;
+    font-family: 'Google Sans Flex', sans-serif !important;
     font-weight: 700;
     line-height: 1.3;
 }}
@@ -134,35 +106,35 @@ p, li, label,
 .stMultiSelect,
 .stRadio,
 .stCheckbox {{
-    font-family: 'Be Vietnam Pro', sans-serif;
+    font-family: 'Google Sans Flex', sans-serif;
 }}
 
 /* Các tiêu đề custom */
 .hero h1 {{
-    font-family: 'Google Sans Flex', 'Be Vietnam Pro', sans-serif !important;
+    font-family: 'Google Sans Flex', sans-serif !important;
     font-size: 2.5rem !important;
     font-weight: 700;
     line-height: 1.2;
 }}
 
 .brand {{
-    font-family: 'Google Sans Flex', 'Be Vietnam Pro', sans-serif !important;
+    font-family: 'Google Sans Flex', sans-serif !important;
     font-size: 1.5rem;
 }}
 
 .chapter .tt {{
-    font-family: 'Google Sans Flex', 'Be Vietnam Pro', sans-serif !important;
+    font-family: 'Google Sans Flex', sans-serif !important;
     font-size: 1.625rem;
 }}
 
 .chart-title {{
-    font-family: 'Google Sans Flex', 'Be Vietnam Pro', sans-serif !important;
+    font-family: 'Google Sans Flex', sans-serif !important;
     font-size: 1.3rem;
 }}
 
 .card h4,
 .guide-box .guide-title {{
-    font-family: 'Google Sans Flex', 'Be Vietnam Pro', sans-serif !important;
+    font-family: 'Google Sans Flex', sans-serif !important;
 }}
 
 .stApp {{ background: {SAND}; }}
@@ -761,7 +733,7 @@ def set_title(fig, title: str, top_margin: int | None = None):
             y=0.97,
             yanchor="top",
             font=dict(
-                family="Google Sans Flex, Be Vietnam Pro, sans-serif",
+                family="Google Sans Flex, sans-serif",
                 size=20,  
                 color=INK,
             ),
@@ -801,7 +773,7 @@ def guide_box(title: str, body_html: str):
 
 
 def style_fig(fig, height: int = 420, legend: bool = True, margin=None):
-    """Style Plotly theo house style: nền trong, lưới nhạt, font Be Vietnam Pro, số kiểu Việt Nam."""
+    """Style Plotly theo house style: nền trong, lưới nhạt, font Google Sans Flex, số kiểu Việt Nam."""
     
     fig.update_layout(
         height=height,
@@ -809,7 +781,7 @@ def style_fig(fig, height: int = 420, legend: bool = True, margin=None):
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
         font=dict(
-            family="Be Vietnam Pro, sans-serif",
+            family="Google Sans Flex, sans-serif",
             size=15,
             color=INK
         ),
@@ -826,7 +798,7 @@ def style_fig(fig, height: int = 420, legend: bool = True, margin=None):
             y=-0.18,
             x=0,
             font=dict(
-                family="Be Vietnam Pro, sans-serif",
+                family="Google Sans Flex, sans-serif",
                 size=14
             ),
             bgcolor="rgba(0,0,0,0)"
@@ -837,12 +809,12 @@ def style_fig(fig, height: int = 420, legend: bool = True, margin=None):
         showgrid=False,
         linecolor=GRID,
         tickfont=dict(
-            family="Be Vietnam Pro, sans-serif",
+            family="Google Sans Flex, sans-serif",
             color=MUTED,
             size=14
         ),
         title_font=dict(
-            family="Be Vietnam Pro, sans-serif",
+            family="Google Sans Flex, sans-serif",
             size=15,
             color=INK
         ),
@@ -854,12 +826,12 @@ def style_fig(fig, height: int = 420, legend: bool = True, margin=None):
         gridcolor=GRID,
         linecolor="rgba(0,0,0,0)",
         tickfont=dict(
-            family="Be Vietnam Pro, sans-serif",
+            family="Google Sans Flex, sans-serif",
             color=MUTED,
             size=14
         ),
         title_font=dict(
-            family="Be Vietnam Pro, sans-serif",
+            family="Google Sans Flex, sans-serif",
             size=15,
             color=INK
         ),
