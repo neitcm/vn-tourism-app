@@ -75,6 +75,8 @@ def mlabel(d) -> str:
 CSS = f"""
 <style>
 
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400..700&display=swap');
+
 @font-face {{
     font-family: 'Be Vietnam Pro';
     src: url('/app/static/fonts/BeVietnamPro-Regular.ttf') format('truetype');
@@ -103,34 +105,6 @@ CSS = f"""
     font-style: normal;
 }}
 
-@font-face {{
-    font-family: 'Bricolage Grotesque';
-    src: url('/app/static/fonts/BricolageGrotesque-Regular.ttf') format('truetype');
-    font-weight: 400;
-    font-style: normal;
-}}
-
-@font-face {{
-    font-family: 'Bricolage Grotesque';
-    src: url('/app/static/fonts/BricolageGrotesque-Medium.ttf') format('truetype');
-    font-weight: 500;
-    font-style: normal;
-}}
-
-@font-face {{
-    font-family: 'Bricolage Grotesque';
-    src: url('/app/static/fonts/BricolageGrotesque-SemiBold.ttf') format('truetype');
-    font-weight: 600;
-    font-style: normal;
-}}
-
-@font-face {{
-    font-family: 'Bricolage Grotesque';
-    src: url('/app/static/fonts/BricolageGrotesque-Bold.ttf') format('truetype');
-    font-weight: 700;
-    font-style: normal;
-}}
-
 html, body, [class*="css"], .stApp {{
     font-family: 'Be Vietnam Pro', sans-serif;
     font-size: 17px;
@@ -143,7 +117,7 @@ h1, h2, h3, h4, h5, h6,
 .stMarkdown h2,
 .stMarkdown h3,
 [data-testid="stHeading"] {{
-    font-family: 'Bricolage Grotesque', sans-serif !important;
+    font-family: 'Google Sans Flex', 'Be Vietnam Pro', sans-serif !important;
     font-weight: 700;
     line-height: 1.3;
 }}
@@ -165,30 +139,30 @@ p, li, label,
 
 /* Các tiêu đề custom */
 .hero h1 {{
-    font-family: 'Bricolage Grotesque', sans-serif !important;
+    font-family: 'Google Sans Flex', 'Be Vietnam Pro', sans-serif !important;
     font-size: 2.5rem !important;
     font-weight: 700;
     line-height: 1.2;
 }}
 
 .brand {{
-    font-family: 'Bricolage Grotesque', sans-serif !important;
+    font-family: 'Google Sans Flex', 'Be Vietnam Pro', sans-serif !important;
     font-size: 1.5rem;
 }}
 
 .chapter .tt {{
-    font-family: 'Bricolage Grotesque', sans-serif !important;
+    font-family: 'Google Sans Flex', 'Be Vietnam Pro', sans-serif !important;
     font-size: 1.625rem;
 }}
 
 .chart-title {{
-    font-family: 'Bricolage Grotesque', sans-serif !important;
+    font-family: 'Google Sans Flex', 'Be Vietnam Pro', sans-serif !important;
     font-size: 1.3rem;
 }}
 
 .card h4,
 .guide-box .guide-title {{
-    font-family: 'Bricolage Grotesque', sans-serif !important;
+    font-family: 'Google Sans Flex', 'Be Vietnam Pro', sans-serif !important;
 }}
 
 .stApp {{ background: {SAND}; }}
@@ -787,7 +761,7 @@ def set_title(fig, title: str, top_margin: int | None = None):
             y=0.97,
             yanchor="top",
             font=dict(
-                family="Bricolage Grotesque, sans-serif",
+                family="Google Sans Flex, Be Vietnam Pro, sans-serif",
                 size=20,  
                 color=INK,
             ),
