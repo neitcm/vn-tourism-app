@@ -74,8 +74,123 @@ def mlabel(d) -> str:
 # ---------------------------------------------------------------- CSS
 CSS = f"""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap');
-html, body, [class*="css"], .stApp {{ font-family: 'Be Vietnam Pro', 'Segoe UI', Roboto, Arial, sans-serif; }}
+
+@font-face {{
+    font-family: 'Be Vietnam Pro';
+    src: url('/app/static/fonts/BeVietnamPro-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+}}
+
+@font-face {{
+    font-family: 'Be Vietnam Pro';
+    src: url('/app/static/fonts/BeVietnamPro-Medium.ttf') format('truetype');
+    font-weight: 500;
+    font-style: normal;
+}}
+
+@font-face {{
+    font-family: 'Be Vietnam Pro';
+    src: url('/app/static/fonts/BeVietnamPro-SemiBold.ttf') format('truetype');
+    font-weight: 600;
+    font-style: normal;
+}}
+
+@font-face {{
+    font-family: 'Be Vietnam Pro';
+    src: url('/app/static/fonts/BeVietnamPro-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+}}
+
+@font-face {{
+    font-family: 'Bricolage Grotesque';
+    src: url('/app/static/fonts/BricolageGrotesque-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+}}
+
+@font-face {{
+    font-family: 'Bricolage Grotesque';
+    src: url('/app/static/fonts/BricolageGrotesque-Medium.ttf') format('truetype');
+    font-weight: 500;
+    font-style: normal;
+}}
+
+@font-face {{
+    font-family: 'Bricolage Grotesque';
+    src: url('/app/static/fonts/BricolageGrotesque-SemiBold.ttf') format('truetype');
+    font-weight: 600;
+    font-style: normal;
+}}
+
+@font-face {{
+    font-family: 'Bricolage Grotesque';
+    src: url('/app/static/fonts/BricolageGrotesque-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+}}
+
+html, body, [class*="css"], .stApp {{
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 17px;
+}}
+
+
+/* Typography: Heading */
+h1, h2, h3, h4, h5, h6,
+.stMarkdown h1,
+.stMarkdown h2,
+.stMarkdown h3,
+[data-testid="stHeading"] {{
+    font-family: 'Bricolage Grotesque', sans-serif !important;
+    font-weight: 700;
+    line-height: 1.3;
+}}
+
+/* Nội dung */
+p, li, label,
+.stMarkdown,
+.stCaption,
+.stText,
+.stButton button,
+.stSelectbox,
+.stTextInput,
+.stNumberInput,
+.stMultiSelect,
+.stRadio,
+.stCheckbox {{
+    font-family: 'Be Vietnam Pro', sans-serif;
+}}
+
+/* Các tiêu đề custom */
+.hero h1 {{
+    font-family: 'Bricolage Grotesque', sans-serif !important;
+    font-size: 2.5rem !important;
+    font-weight: 700;
+    line-height: 1.2;
+}}
+
+.brand {{
+    font-family: 'Bricolage Grotesque', sans-serif !important;
+    font-size: 1.5rem;
+}}
+
+.chapter .tt {{
+    font-family: 'Bricolage Grotesque', sans-serif !important;
+    font-size: 1.625rem;
+}}
+
+.chart-title {{
+    font-family: 'Bricolage Grotesque', sans-serif !important;
+    font-size: 1.3rem;
+}}
+
+.card h4,
+.guide-box .guide-title {{
+    font-family: 'Bricolage Grotesque', sans-serif !important;
+}}
+
 .stApp {{ background: {SAND}; }}
 .block-container {{ padding-top: 1.4rem; padding-bottom: 4rem; max-width: 1280px; }}
 header[data-testid="stHeader"] {{ background: transparent; }}
@@ -672,8 +787,8 @@ def set_title(fig, title: str, top_margin: int | None = None):
             y=0.97,
             yanchor="top",
             font=dict(
-                family="Be Vietnam Pro, Segoe UI, Roboto, Arial, sans-serif",
-                size=16,
+                family="Bricolage Grotesque, sans-serif",
+                size=20,  
                 color=INK,
             ),
         ),
@@ -713,24 +828,71 @@ def guide_box(title: str, body_html: str):
 
 def style_fig(fig, height: int = 420, legend: bool = True, margin=None):
     """Style Plotly theo house style: nền trong, lưới nhạt, font Be Vietnam Pro, số kiểu Việt Nam."""
+    
     fig.update_layout(
-        height=height, template="plotly_white", paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-        font=dict(family="Be Vietnam Pro, Segoe UI, Roboto, Arial, sans-serif", size=13, color=INK),
-        margin=margin or dict(l=10, r=10, t=10, b=10), separators=",.",
-        hoverlabel=dict(bgcolor="white", font_size=13, bordercolor=GRID),
+        height=height,
+        template="plotly_white",
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(0,0,0,0)",
+        font=dict(
+            family="Be Vietnam Pro, sans-serif",
+            size=15,
+            color=INK
+        ),
+        margin=margin or dict(l=10, r=10, t=10, b=10),
+        separators=",.",
+        hoverlabel=dict(
+            bgcolor="white",
+            font_size=15,
+            bordercolor=GRID
+        ),
         showlegend=legend,
-        legend=dict(orientation="h", y=-0.18, x=0, font=dict(size=12), bgcolor="rgba(0,0,0,0)"),
+        legend=dict(
+            orientation="h",
+            y=-0.18,
+            x=0,
+            font=dict(
+                family="Be Vietnam Pro, sans-serif",
+                size=14
+            ),
+            bgcolor="rgba(0,0,0,0)"
+        ),
     )
+
     fig.update_xaxes(
-        showgrid=False, linecolor=GRID, tickfont=dict(color=MUTED, size=12),
-        title_font=dict(size=13, color=INK), automargin=True, zeroline=False,
+        showgrid=False,
+        linecolor=GRID,
+        tickfont=dict(
+            family="Be Vietnam Pro, sans-serif",
+            color=MUTED,
+            size=14
+        ),
+        title_font=dict(
+            family="Be Vietnam Pro, sans-serif",
+            size=15,
+            color=INK
+        ),
+        automargin=True,
+        zeroline=False,
     )
+
     fig.update_yaxes(
-        gridcolor=GRID, linecolor="rgba(0,0,0,0)", tickfont=dict(color=MUTED, size=12),
-        title_font=dict(size=13, color=INK), automargin=True, zeroline=False,
+        gridcolor=GRID,
+        linecolor="rgba(0,0,0,0)",
+        tickfont=dict(
+            family="Be Vietnam Pro, sans-serif",
+            color=MUTED,
+            size=14
+        ),
+        title_font=dict(
+            family="Be Vietnam Pro, sans-serif",
+            size=15,
+            color=INK
+        ),
+        automargin=True,
+        zeroline=False,
     )
     return fig
-
 
 # ---------------------------------------------------------------- tương thích phiên bản Streamlit
 def _ver() -> tuple[int, int]:
